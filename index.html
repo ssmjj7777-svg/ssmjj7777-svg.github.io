@@ -345,6 +345,100 @@ footer{padding:120px 0 90px;border-top:1px solid var(--line)}
   #loader{display:none!important}
   .hero h1 .ln>span,.hero-meta .tag,.hero-scroll{opacity:1!important;transform:none!important}
 }
+
+/* ===== AI 챗봇 ===== */
+.chat-fab{
+  position:fixed;right:24px;bottom:24px;z-index:80;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 20px;border:0;border-radius:999px;cursor:pointer;
+  font:inherit;font-weight:700;font-size:15px;
+  background:var(--lime);color:var(--black);
+  box-shadow:0 14px 34px rgba(197,242,119,.32);
+  transition:transform .25s var(--ease),box-shadow .25s,opacity .3s;
+}
+.chat-fab:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(197,242,119,.4)}
+.chat-fab .ico{font-size:18px;line-height:1}
+.chat-fab[hidden]{display:none}
+
+.chat-panel{
+  position:fixed;right:24px;bottom:24px;z-index:90;
+  width:min(380px,calc(100vw - 32px));
+  height:min(600px,calc(100vh - 48px));
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--charcoal);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 30px 70px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(20px) scale(.98);pointer-events:none;
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+.chat-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+.chat-head{
+  display:flex;align-items:center;gap:12px;padding:16px 18px;
+  border-bottom:1px solid var(--line-soft);background:var(--charcoal-2);
+}
+.chat-head .avatar{
+  width:38px;height:38px;flex:none;border-radius:50%;background:var(--lime);
+  color:var(--black);display:grid;place-items:center;font-family:"Anton",sans-serif;font-size:18px;
+}
+.chat-head .meta{flex:1;min-width:0}
+.chat-head .meta .t{font-weight:700;font-size:15px}
+.chat-head .meta .s{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:2px}
+.chat-head .meta .s .dot{width:7px;height:7px;border-radius:50%;background:var(--muted-dim);flex:none}
+.chat-head .meta .s.live .dot{background:var(--green)}
+.chat-head .meta .s.demo .dot{background:var(--lime)}
+.chat-head .actions{display:flex;gap:6px}
+.chat-head button{
+  background:none;border:1px solid var(--line);color:var(--muted);
+  width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:15px;
+  display:grid;place-items:center;transition:all .2s;
+}
+.chat-head button:hover{color:var(--ink);border-color:var(--muted)}
+
+.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.chat-body::-webkit-scrollbar{width:7px}
+.chat-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:999px}
+
+.chat-msg{max-width:85%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;animation:fadeUp .35s var(--ease) both}
+.chat-msg.bot{align-self:flex-start;background:var(--charcoal-2);border:1px solid var(--line-soft);border-bottom-left-radius:5px;color:var(--ink)}
+.chat-msg.user{align-self:flex-end;background:var(--lime);color:var(--black);border-bottom-right-radius:5px;font-weight:500}
+.chat-msg.err{align-self:flex-start;background:rgba(255,90,82,.12);border:1px solid var(--red);color:var(--ink);border-bottom-left-radius:5px}
+
+.chat-typing{align-self:flex-start;display:inline-flex;gap:5px;padding:14px 16px;background:var(--charcoal-2);
+  border:1px solid var(--line-soft);border-radius:16px;border-bottom-left-radius:5px}
+.chat-typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:typing 1.2s infinite ease-in-out}
+.chat-typing span:nth-child(2){animation-delay:.18s}
+.chat-typing span:nth-child(3){animation-delay:.36s}
+@keyframes typing{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+.chat-suggest{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
+.chat-suggest button{
+  font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+  transition:all .2s var(--ease);
+}
+.chat-suggest button:hover{color:var(--black);background:var(--lime);border-color:var(--lime)}
+.chat-suggest[hidden]{display:none}
+
+.chat-input{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line-soft);background:var(--charcoal-2)}
+.chat-input input{
+  flex:1;min-width:0;font:inherit;font-size:14.5px;color:var(--ink);
+  background:var(--black);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.chat-input input::placeholder{color:var(--muted-dim)}
+.chat-input input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-dim)}
+.chat-input button{
+  flex:none;width:46px;height:46px;border:0;border-radius:12px;cursor:pointer;
+  background:var(--lime);color:var(--black);font-size:18px;
+  display:grid;place-items:center;transition:transform .2s,opacity .2s;
+}
+.chat-input button:hover:not(:disabled){transform:scale(1.06)}
+.chat-input button:disabled{opacity:.45;cursor:not-allowed}
+
+@media(max-width:700px){
+  .chat-fab{right:16px;bottom:16px;padding:13px 17px}
+  .chat-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}
+}
 </style>
 </head>
 <body>
@@ -545,6 +639,31 @@ footer{padding:120px 0 90px;border-top:1px solid var(--line)}
     </div>
   </div>
 </footer>
+
+<!-- ===== AI 자기소개 챗봇 ===== -->
+<button class="chat-fab" id="chatFab" aria-label="AI 자기소개 챗봇 열기">
+  <span class="ico" aria-hidden="true">💬</span><span>AI에게 물어보기</span>
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="AI 자기소개 챗봇" aria-hidden="true">
+  <div class="chat-head">
+    <div class="avatar" aria-hidden="true">S</div>
+    <div class="meta">
+      <div class="t">송민준 AI 비서</div>
+      <div class="s" id="chatStatus"><span class="dot"></span><span id="chatStatusText">연결 확인 중…</span></div>
+    </div>
+    <div class="actions">
+      <button id="chatReset" title="대화 초기화" aria-label="대화 초기화">↺</button>
+      <button id="chatClose" title="닫기" aria-label="챗봇 닫기">✕</button>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="chat-suggest" id="chatSuggest"></div>
+  <form class="chat-input" id="chatForm" autocomplete="off">
+    <input id="chatInput" type="text" maxlength="500" placeholder="궁금한 점을 물어보세요…" aria-label="메시지 입력">
+    <button type="submit" id="chatSend" aria-label="보내기">↑</button>
+  </form>
+</div>
 
 <script>
   // ===== Loader =====
@@ -852,6 +971,279 @@ footer{padding:120px 0 90px;border-top:1px solid var(--line)}
       loadEntries();
     })
     .subscribe();
+</script>
+
+<!-- ===== AI 자기소개 챗봇 로직 ===== -->
+<script>
+(function(){
+  var fab      = document.getElementById('chatFab');
+  var panel    = document.getElementById('chatPanel');
+  var closeBtn = document.getElementById('chatClose');
+  var resetBtn = document.getElementById('chatReset');
+  var body     = document.getElementById('chatBody');
+  var suggest  = document.getElementById('chatSuggest');
+  var form     = document.getElementById('chatForm');
+  var input    = document.getElementById('chatInput');
+  var sendBtn  = document.getElementById('chatSend');
+  var statusEl = document.getElementById('chatStatus');
+  var statusTx = document.getElementById('chatStatusText');
+  if (!fab || !panel) return;
+
+  // 서버리스 함수 엔드포인트 (Netlify)
+  var ENDPOINT = '/.netlify/functions/chat';
+
+  var SUGGESTIONS = [
+    '전공이 뭐예요?',
+    '어떤 프로젝트를 했나요?',
+    '관심 분야가 궁금해요',
+    '진로 목표가 뭔가요?'
+  ];
+  var WELCOME = '안녕하세요! 저는 송민준님을 소개하는 AI 비서예요. 전공, 학력, 관심사, 프로젝트, 개발 역량, 진로 목표에 대해 무엇이든 물어보세요. 😊';
+
+  var profile = null;      // profile.json 내용
+  var aiLive = false;      // 실제 AI 연결 여부
+  var messages = [];       // 대화 기록 [{role, content}]
+  var busy = false;
+
+  // ---- 프로필 로드 ----
+  var profileReady = fetch('profile.json', { cache: 'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error('profile'); return r.json(); })
+    .then(function(json){ profile = json; })
+    .catch(function(){ profile = null; });
+
+  // ---- AI 연결 상태 확인 ----
+  function checkStatus(){
+    return fetch(ENDPOINT, { method: 'GET' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){ aiLive = !!(data && data.configured); })
+      .catch(function(){ aiLive = false; })
+      .then(function(){ renderStatus(); });
+  }
+
+  function renderStatus(){
+    statusEl.classList.remove('live','demo');
+    if (aiLive){
+      statusEl.classList.add('live');
+      statusTx.textContent = 'AI 연결됨 · 실시간 응답';
+    } else {
+      statusEl.classList.add('demo');
+      statusTx.textContent = '데모 모드 · 기본 답변';
+    }
+  }
+
+  // ---- 메시지 렌더링 ----
+  function addMsg(text, cls){
+    var el = document.createElement('div');
+    el.className = 'chat-msg ' + cls;
+    el.textContent = text;
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    return el;
+  }
+
+  function showTyping(){
+    var el = document.createElement('div');
+    el.className = 'chat-typing';
+    el.innerHTML = '<span></span><span></span><span></span>';
+    el.id = 'chatTyping';
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    return el;
+  }
+  function hideTyping(){
+    var t = document.getElementById('chatTyping');
+    if (t) t.remove();
+  }
+
+  function renderSuggestions(){
+    suggest.innerHTML = '';
+    SUGGESTIONS.forEach(function(q){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = q;
+      b.addEventListener('click', function(){ if(!busy){ send(q); } });
+      suggest.appendChild(b);
+    });
+    suggest.hidden = false;
+  }
+
+  // ---- 대화 초기화 ----
+  function resetChat(){
+    messages = [];
+    body.innerHTML = '';
+    addMsg(WELCOME, 'bot');
+    renderSuggestions();
+  }
+
+  // ===== 데모 모드 답변 (API 키 없이 profile.json 기반) =====
+  function demoAnswer(qRaw){
+    var q = (qRaw || '').toLowerCase();
+    var p = profile || {};
+    var isEn = /[a-z]/.test(q) && !/[가-힣]/.test(q);
+
+    function join(arr){ return (arr && arr.length) ? arr.join(', ') : ''; }
+    function filled(v){ return v && String(v).trim() !== ''; }
+
+    // 매칭 키워드 그룹
+    var ask = {
+      major:   /(전공|major|study|department|학과|학부|mis)/,
+      edu:     /(학력|학교|대학|education|university|school|재학|학년|grade)/,
+      interest:/(관심|interest|좋아|분야|hobby)/,
+      project: /(프로젝트|project|포트폴리오|portfolio|만든|작업)/,
+      skill:   /(역량|스킬|skill|기술|개발|능력|할\s*수|코딩|programming|stack)/,
+      career:  /(진로|목표|career|goal|장래|꿈|future|직업|job)/,
+      contact: /(연락|이메일|email|contact|메일)/,
+      who:     /(누구|소개|who|about|자기소개|이름|name)/
+    };
+
+    var out = [];
+
+    if (ask.who.test(q)){
+      out.push(filled(p.about) ? p.about : '');
+    }
+    if (ask.major.test(q)){
+      var b = p.basic || {};
+      if (filled(b.department) || filled(b.major)){
+        out.push(isEn
+          ? ('Minjun is majoring in ' + (b.major || b.department) + ' at ' + (b.university||'') + '.')
+          : (b.name||'송민준') + '님의 전공은 ' + (b.university? b.university+' ' : '') + (b.department||'') + ' (' + (b.major||'') + ')입니다.');
+      }
+    }
+    if (ask.edu.test(q)){
+      var e = p.education || {};
+      if (filled(e.summary)) out.push(e.summary);
+      if (e.coursework && e.coursework.length) out.push('주요 수강 분야: ' + join(e.coursework) + '.');
+    }
+    if (ask.interest.test(q)){
+      if (p.interests && p.interests.length)
+        out.push((isEn? 'Interests: ' : '관심 분야는 ') + join(p.interests) + (isEn?'.':' 입니다.'));
+    }
+    if (ask.project.test(q)){
+      if (p.projects && p.projects.length){
+        p.projects.forEach(function(pr){
+          out.push('• ' + (pr.name||'') + (filled(pr.description)? (' — ' + pr.description) : '') + (pr.tech&&pr.tech.length? (' [' + pr.tech.join(', ') + ']') : ''));
+        });
+      }
+    }
+    if (ask.skill.test(q)){
+      var s = p.skills || {};
+      var allSkills = [].concat(s.programming||[], s.database||[], s.dataAnalysis||[], s.tools||[]);
+      if (allSkills.length) out.push('보유 기술: ' + join(allSkills) + '.');
+      else if (filled(s.summary)) out.push(s.summary);
+      if (p.strengths && p.strengths.length) out.push('강점: ' + join(p.strengths) + '.');
+    }
+    if (ask.career.test(q)){
+      var c = p.career || {};
+      if (filled(c.summary)) out.push(c.summary);
+      if (c.goals && c.goals.length){
+        out.push((isEn?'Career goals: ':'진로 목표: ') + c.goals.map(function(g){ return g.title; }).join(', ') + '.');
+      }
+    }
+    if (ask.contact.test(q)){
+      var em = p.basic && p.basic.email;
+      if (filled(em)) out.push((isEn?'You can reach Minjun at ':'연락은 ') + em + (isEn?'.':' 으로 가능합니다.'));
+    }
+
+    out = out.filter(filled);
+
+    if (out.length === 0){
+      var em2 = (p.basic && p.basic.email) || '';
+      return isEn
+        ? ("I don't have that information yet. " + (em2? ('You can email Minjun at ' + em2 + '.') : ''))
+        : ('아직 그 부분은 확인된 정보가 없어요. ' + (em2? ('자세한 내용은 ' + em2 + ' 로 문의해 주세요.') : ''));
+    }
+    var prefix = isEn ? '' : '';
+    return prefix + out.join('\n');
+  }
+
+  // ===== 실제 AI 호출 =====
+  function callAI(){
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: messages, profile: profile || {} })
+    }).then(function(r){
+      return r.json().then(function(data){ return { ok: r.ok, data: data }; });
+    });
+  }
+
+  // ===== 메시지 전송 =====
+  function send(text){
+    text = (text || '').trim();
+    if (!text || busy) return;
+
+    suggest.hidden = true;
+    busy = true;
+    sendBtn.disabled = true;
+    input.value = '';
+
+    addMsg(text, 'user');
+    messages.push({ role: 'user', content: text });
+
+    var typing = showTyping();
+
+    profileReady.then(function(){
+      if (aiLive){
+        return callAI().then(function(res){
+          hideTyping();
+          if (res.ok && res.data && res.data.reply){
+            addMsg(res.data.reply, 'bot');
+            messages.push({ role: 'assistant', content: res.data.reply });
+          } else if (res.data && res.data.configured === false){
+            // 런타임에 키가 사라진 경우 → 데모로 폴백
+            aiLive = false; renderStatus();
+            var ans = demoAnswer(text);
+            addMsg(ans, 'bot');
+            messages.push({ role: 'assistant', content: ans });
+          } else {
+            addMsg((res.data && res.data.error) || 'AI 응답에 실패했어요. 잠시 후 다시 시도해 주세요.', 'err');
+          }
+        }).catch(function(){
+          hideTyping();
+          addMsg('네트워크 오류로 응답을 받지 못했어요. 연결을 확인하고 다시 시도해 주세요.', 'err');
+        });
+      } else {
+        // 데모 모드: 약간의 지연으로 자연스럽게
+        return new Promise(function(resolve){ setTimeout(resolve, 450); }).then(function(){
+          hideTyping();
+          var ans = demoAnswer(text);
+          addMsg(ans, 'bot');
+          messages.push({ role: 'assistant', content: ans });
+        });
+      }
+    }).then(function(){
+      busy = false;
+      sendBtn.disabled = false;
+      input.focus();
+    });
+  }
+
+  // ---- 열기/닫기 ----
+  function openPanel(){
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden','false');
+    fab.hidden = true;
+    if (messages.length === 0 && body.children.length === 0){ resetChat(); }
+    setTimeout(function(){ input.focus(); }, 300);
+  }
+  function closePanel(){
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden','true');
+    fab.hidden = false;
+  }
+
+  fab.addEventListener('click', openPanel);
+  closeBtn.addEventListener('click', closePanel);
+  resetBtn.addEventListener('click', resetChat);
+  form.addEventListener('submit', function(e){ e.preventDefault(); send(input.value); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+  });
+
+  // 초기: 상태 확인
+  renderStatus();
+  checkStatus();
+})();
 </script>
 
 </body>

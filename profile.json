@@ -1,0 +1,81 @@
+{
+  "_comment": "AI 챗봇이 참고하는 송민준의 프로필 데이터입니다. 확인되지 않은 정보는 빈 값(\"\" 또는 [])으로 두었습니다. 직접 채워 넣으면 챗봇 답변에 바로 반영됩니다. 지어내지 마세요.",
+  "basic": {
+    "name": "송민준",
+    "nameEn": "Minjun Song",
+    "email": "ssmjj7777@kookmin.ac.kr",
+    "university": "국민대학교",
+    "department": "경영정보학부",
+    "major": "경영정보학(MIS, Management Information Systems)",
+    "grade": "",
+    "location": ""
+  },
+  "education": {
+    "summary": "국민대학교 경영정보학부 재학 중. 경영학과 정보기술을 함께 배우는 융합 전공으로, 경영의 관점으로 문제를 정의하고 정보기술로 해결 방법을 설계하는 공부를 하고 있습니다.",
+    "school": "국민대학교",
+    "department": "경영정보학부",
+    "admissionYear": "",
+    "coursework": [
+      "프로그래밍",
+      "데이터베이스",
+      "데이터 분석",
+      "정보시스템",
+      "경영학원론",
+      "회계·재무",
+      "마케팅",
+      "IT 서비스 기획"
+    ]
+  },
+  "interests": [
+    "데이터 분석",
+    "정보시스템",
+    "서비스 기획",
+    "데이터 기반 의사결정",
+    "빅데이터 분석"
+  ],
+  "strengths": [
+    "문제 정리",
+    "협업",
+    "꾸준함",
+    "팀 프로젝트에서 의견을 정리하고 일정을 조율하는 역할"
+  ],
+  "skills": {
+    "summary": "경영정보학부 교과 과정에서 다룬 기술 영역입니다. 구체적인 숙련도나 보유 자격증은 아직 확인되지 않아 비워 두었습니다.",
+    "programming": [],
+    "database": [],
+    "dataAnalysis": [],
+    "tools": [],
+    "certifications": []
+  },
+  "projects": [
+    {
+      "name": "개인 포트폴리오 + 방명록 웹사이트",
+      "description": "순수 정적 HTML/CSS/JS로 만든 자기소개 포트폴리오. Supabase를 연동해 방명록(이름+메시지 저장/조회, 실시간 반영) 기능을 구현했습니다. GitHub Pages와 Netlify로 배포했습니다.",
+      "tech": ["HTML", "CSS", "JavaScript", "Supabase"],
+      "link": "https://ssmjj7777-svg.github.io",
+      "role": ""
+    }
+  ],
+  "career": {
+    "summary": "경영의 문제를 정보기술로 풀어내는 사람이 되는 것이 목표입니다.",
+    "goals": [
+      {
+        "title": "IT 컨설턴트",
+        "description": "기업의 문제를 진단하고 시스템으로 풀어냅니다."
+      },
+      {
+        "title": "데이터 분석가",
+        "description": "데이터로 의사결정을 돕습니다."
+      },
+      {
+        "title": "서비스 기획자",
+        "description": "사용자와 기술 사이를 잇습니다."
+      },
+      {
+        "title": "시스템 기획·운영",
+        "description": "기업 정보시스템을 설계하고 관리합니다."
+      }
+    ]
+  },
+  "about": "안녕하세요, 국민대학교 경영정보학부에서 공부하고 있는 송민준입니다. 숫자와 데이터를 보면서 '왜 이런 결과가 나왔을까?'를 따져 보는 일을 좋아합니다. 경영의 눈으로 문제를 정의하고, 정보기술로 해결 방법을 만드는 사람이 되고 싶습니다."
+}
