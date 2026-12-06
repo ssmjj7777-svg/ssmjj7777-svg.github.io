@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockLab | 체험형 주식 학습</title>
+<meta name="description" content="송민준 포트폴리오의 체험형 미니 프로젝트 StockLab. 학습용 가상 데이터 기반 주식 체험 서비스.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0A;
+  --charcoal:#181818;
+  --ink:#F5F5F3;
+  --muted:#9A9A98;
+  --lime:#C5F277;
+  --lime-dim:rgba(197,242,119,.14);
+  --red:#FF5A52;
+  --green:#6EE787;
+  --line:rgba(255,255,255,.1);
+  --card:rgba(255,255,255,.025);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--black);color:var(--ink);line-height:1.7;font-size:16px;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+::selection{background:var(--lime);color:var(--black)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+
+/* Header */
+.sl-top{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:26px 0 10px;flex-wrap:wrap}
+.sl-brand{font-family:"Anton",sans-serif;font-size:26px;letter-spacing:.03em}
+.sl-brand b{color:var(--lime)}
+.back-btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;
+  color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+  transition:border-color .25s,color .25s}
+.back-btn:hover{border-color:var(--lime);color:var(--lime)}
+
+.sl-intro{color:var(--muted);font-size:15px;max-width:48em;margin:4px 0 10px}
+
+/* Notice */
+.notice{display:flex;gap:10px;align-items:flex-start;background:var(--lime-dim);
+  border:1px solid rgba(197,242,119,.3);border-radius:12px;padding:12px 16px;
+  color:var(--ink);font-size:13.5px;margin:18px 0 30px}
+.notice b{color:var(--lime)}
+
+/* Stock buttons */
+.picker{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.pick{font-family:inherit;font-size:15px;font-weight:600;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:11px 22px;cursor:pointer;transition:all .22s var(--ease)}
+.pick:hover{color:var(--ink);border-color:var(--muted)}
+.pick.active{background:var(--lime);color:var(--black);border-color:var(--lime)}
+
+/* Panels */
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.panel h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);
+  margin-bottom:16px}
+.stock-name{font-family:"Anton",sans-serif;font-size:30px;letter-spacing:.02em;margin-bottom:4px}
+.stock-sector{color:var(--muted);font-size:14px;margin-bottom:16px}
+.stock-desc{color:var(--ink);font-size:14.5px;line-height:1.75}
+
+/* Metrics */
+.metrics{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px}
+.metric .label{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.metric .value{font-family:"Anton",sans-serif;font-size:24px;margin-top:2px}
+.metric .value.up{color:var(--green)}
+.metric .value.down{color:var(--red)}
+
+/* Chart */
+.chart-wrap{width:100%}
+svg{width:100%;height:auto;display:block}
+.axis-label{fill:var(--muted);font-size:11px;font-family:inherit}
+
+footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 0 30px}
+
+@media(max-width:720px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="sl-top">
+      <div class="sl-brand">Stock<b>Lab</b></div>
+      <a class="back-btn" href="index.html#career"><span aria-hidden="true">←</span> 홈페이지로 돌아가기</a>
+    </div>
+    <p class="sl-intro">종목을 선택하면 가상의 7일 주가 흐름과 기업 소개, 기간 수익률을 볼 수 있는 체험형 미니 서비스입니다.</p>
+
+    <div class="notice">
+      <b>안내</b>
+      <span>이 페이지의 모든 주가·수익률 수치는 실제 시세가 아닌 <b>학습용 가상 데이터</b>입니다. 투자 판단의 근거로 사용할 수 없습니다.</span>
+    </div>
+
+    <div class="picker" id="picker" role="tablist" aria-label="종목 선택"></div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>최근 7일 주가 (가상)</h2>
+        <div class="chart-wrap" id="chartWrap"></div>
+        <div class="metrics" id="metrics"></div>
+      </div>
+      <div class="panel">
+        <h2>기업 소개</h2>
+        <div class="stock-name" id="stockName"></div>
+        <div class="stock-sector" id="stockSector"></div>
+        <p class="stock-desc" id="stockDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>학습용 체험 프로젝트 · 가상 데이터 기반 · © 2025 송민준</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== 학습용 가상 데이터 (실제 시세 아님) =====
+  var STOCKS = [
+    {
+      id: "samsung",
+      name: "삼성전자",
+      sector: "반도체 · 전자",
+      desc: "메모리 반도체와 스마트폰, 가전을 아우르는 종합 전자 기업입니다. 여기 표시되는 주가와 수익률은 학습을 위한 가상 수치입니다.",
+      prices: [71000, 71800, 70500, 72200, 73000, 72600, 74100]
+    },
+    {
+      id: "hynix",
+      name: "SK하이닉스",
+      sector: "반도체",
+      desc: "D램과 낸드플래시 등 메모리 반도체를 주력으로 하는 기업입니다. 아래 데이터는 실제 시세가 아닌 체험용 예시 값입니다.",
+      prices: [128000, 126500, 129000, 131500, 130000, 133200, 132000]
+    },
+    {
+      id: "hyundai",
+      name: "현대자동차",
+      sector: "자동차 · 모빌리티",
+      desc: "완성차와 친환경·전기차, 모빌리티 사업을 전개하는 자동차 기업입니다. 표시된 숫자는 학습용 가상 데이터입니다.",
+      prices: [242000, 240000, 238500, 239000, 237000, 235500, 236000]
+    }
+  ];
+
+  var DAYS = ["1일", "2일", "3일", "4일", "5일", "6일", "7일"];
+
+  var picker = document.getElementById("picker");
+  var chartWrap = document.getElementById("chartWrap");
+  var metricsEl = document.getElementById("metrics");
+  var nameEl = document.getElementById("stockName");
+  var sectorEl = document.getElementById("stockSector");
+  var descEl = document.getElementById("stockDesc");
+
+  function won(n){ return n.toLocaleString("ko-KR") + "원"; }
+
+  // ===== SVG 꺾은선 차트 =====
+  function renderChart(prices){
+    var W = 460, H = 240, padL = 10, padR = 10, padT = 20, padB = 28;
+    var innerW = W - padL - padR;
+    var innerH = H - padT - padB;
+    var min = Math.min.apply(null, prices);
+    var max = Math.max.apply(null, prices);
+    var range = (max - min) || 1;
+
+    function x(i){ return padL + (innerW * i / (prices.length - 1)); }
+    function y(v){ return padT + innerH - ((v - min) / range) * innerH; }
+
+    var up = prices[prices.length - 1] >= prices[0];
+    var stroke = up ? "var(--green)" : "var(--red)";
+
+    var pts = prices.map(function(v, i){ return x(i) + "," + y(v); }).join(" ");
+    var areaPts = padL + "," + (padT + innerH) + " " + pts + " " + (padL + innerW) + "," + (padT + innerH);
+
+    var dots = prices.map(function(v, i){
+      return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3.5" fill="' + stroke + '"></circle>';
+    }).join("");
+
+    var labels = DAYS.map(function(d, i){
+      return '<text class="axis-label" x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + d + '</text>';
+    }).join("");
+
+    var svg =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 7일 가상 주가 꺾은선 차트">' +
+        '<defs><linearGradient id="slFill" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + stroke + '" stop-opacity="0.22"></stop>' +
+          '<stop offset="100%" stop-color="' + stroke + '" stop-opacity="0"></stop>' +
+        '</linearGradient></defs>' +
+        '<polygon points="' + areaPts + '" fill="url(#slFill)"></polygon>' +
+        '<polyline points="' + pts + '" fill="none" stroke="' + stroke + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>' +
+        dots + labels +
+      '</svg>';
+
+    chartWrap.innerHTML = svg;
+  }
+
+  // ===== 지표 =====
+  function renderMetrics(prices){
+    var first = prices[0];
+    var last = prices[prices.length - 1];
+    var rate = ((last - first) / first) * 100;
+    var cls = rate > 0 ? "up" : (rate < 0 ? "down" : "");
+    var sign = rate > 0 ? "+" : "";
+
+    metricsEl.innerHTML =
+      '<div class="metric"><div class="label">마지막 종가</div><div class="value">' + won(last) + '</div></div>' +
+      '<div class="metric"><div class="label">기간 수익률</div><div class="value ' + cls + '">' + sign + rate.toFixed(2) + '%</div></div>';
+  }
+
+  function select(stock, btn){
+    var buttons = picker.querySelectorAll(".pick");
+    for (var i = 0; i < buttons.length; i++){
+      buttons[i].classList.remove("active");
+      buttons[i].setAttribute("aria-selected", "false");
+    }
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+
+    nameEl.textContent = stock.name;
+    sectorEl.textContent = stock.sector;
+    descEl.textContent = stock.desc;
+    renderChart(stock.prices);
+    renderMetrics(stock.prices);
+  }
+
+  // ===== 버튼 생성 =====
+  STOCKS.forEach(function(stock, idx){
+    var btn = document.createElement("button");
+    btn.className = "pick";
+    btn.type = "button";
+    btn.textContent = stock.name;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", "false");
+    btn.addEventListener("click", function(){ select(stock, btn); });
+    picker.appendChild(btn);
+    if (idx === 0){ select(stock, btn); }
+  });
+})();
+</script>
+</body>
+</html>

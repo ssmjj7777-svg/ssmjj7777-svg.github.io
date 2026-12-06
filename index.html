@@ -200,6 +200,14 @@ dl.facts dd{color:var(--ink);font-weight:500}
 .career-list .row strong{font-size:clamp(22px,3vw,32px);font-family:"Anton",sans-serif;
   font-weight:400;letter-spacing:.01em;text-transform:uppercase}
 .career-list .row .desc{color:var(--muted);font-size:15px;max-width:26em;justify-self:end;text-align:right}
+.sl-card{margin-top:40px;padding:32px;border:1px solid var(--line);border-radius:18px;
+  background:var(--card);transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.sl-card:hover{border-color:var(--lime);transform:translateY(-3px)}
+.sl-card-tag{display:inline-flex;align-items:center;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.sl-card-title{font-family:"Anton",sans-serif;font-size:clamp(28px,4vw,40px);letter-spacing:.02em}
+.sl-card-desc{color:var(--muted);font-size:15.5px;max-width:42em;margin:12px 0 24px}
+.sl-card-desc b{color:var(--ink);font-weight:600}
 @media(max-width:700px){.career-list .row{grid-template-columns:50px 1fr;gap:14px}
   .career-list .row .desc{grid-column:1/-1;justify-self:start;text-align:left;margin-top:4px}}
 
@@ -549,6 +557,14 @@ footer{padding:120px 0 90px;border-top:1px solid var(--line)}
         <div class="row"><span class="no">02</span><strong>데이터 분석가</strong><span class="desc">데이터로 의사결정을 돕습니다.</span></div>
         <div class="row"><span class="no">03</span><strong>서비스 기획자</strong><span class="desc">사용자와 기술 사이를 잇습니다.</span></div>
         <div class="row"><span class="no">04</span><strong>시스템 기획·운영</strong><span class="desc">기업 정보시스템을 설계하고 관리합니다.</span></div>
+      </div>
+
+      <!-- StockLab 프로젝트 카드 -->
+      <div class="sl-card">
+        <div class="sl-card-tag">Project</div>
+        <h3 class="sl-card-title">StockLab</h3>
+        <p class="sl-card-desc">주식 투자 초보자를 위한 체험형 미니 서비스입니다. 종목을 골라 가상의 7일 주가 차트와 기업 소개, 기간 수익률을 살펴볼 수 있습니다. <b>모든 수치는 학습용 가상 데이터</b>입니다.</p>
+        <a class="btn" href="stocklab.html">체험하기 <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
